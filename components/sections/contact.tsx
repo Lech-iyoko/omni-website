@@ -2,9 +2,22 @@
 
 import { motion } from "framer-motion";
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, Send } from "lucide-react";
+import { Send } from "lucide-react";
 
 type FormStatus = "idle" | "loading" | "success" | "error";
+
+const goodFit = [
+  "Startups building AI-native products and need architecture, not just code",
+  "SMEs whose teams use AI tools but workflows haven't meaningfully changed",
+  "Founders with AI ideas but no clear roadmap or system design",
+  "Companies wanting to automate operations but unsure where to start",
+];
+
+const howWeConnect = [
+  "Reply within 24 hours",
+  "Direct access — no middlemen",
+  "Ask real questions, fast",
+];
 
 export default function Contact() {
   const [name, setName] = useState("");
@@ -47,6 +60,7 @@ export default function Contact() {
   return (
     <section id="contact" className="bg-[#0A0A0A] py-28 px-6">
       <div className="max-w-6xl mx-auto">
+        {/* header */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -57,27 +71,79 @@ export default function Contact() {
           <p className="text-white/30 text-xs tracking-widest uppercase font-medium mb-4">
             Contact
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight max-w-xl">
-            Let&apos;s build something together.
+          <h2 className="text-4xl md:text-5xl font-bold text-white leading-tight tracking-tight max-w-2xl mb-5">
+            Ready to become AI‑native?
           </h2>
+          <p className="text-white/45 text-base md:text-lg leading-relaxed max-w-xl">
+            Let&apos;s design where intelligence should live in your
+            organisation. I work with a small number of clients at a time —
+            the first conversation is always free.
+          </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
-          {/* left — form */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-20">
+          {/* left — good fit + how we connect */}
           <motion.div
             initial={{ opacity: 0, x: -24 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
+            className="flex flex-col gap-12"
+          >
+            {/* good fit */}
+            <div>
+              <p className="text-white/30 text-xs tracking-widest uppercase font-medium mb-5">
+                Good fit if you are...
+              </p>
+              <ul className="flex flex-col gap-3.5">
+                {goodFit.map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <span className="mt-[7px] w-1 h-1 rounded-full bg-white/30 flex-shrink-0" />
+                    <span className="text-white/55 text-sm leading-relaxed">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* how we connect */}
+            <div>
+              <p className="text-white/30 text-xs tracking-widest uppercase font-medium mb-5">
+                How do we connect?
+              </p>
+              <div className="flex flex-col gap-2.5">
+                {howWeConnect.map((label) => (
+                  <div
+                    key={label}
+                    className="flex items-center gap-3 border border-white/10 rounded-xl px-5 py-3.5"
+                  >
+                    <span className="text-white/25 text-sm select-none">→</span>
+                    <span className="text-white/65 text-sm">{label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* right — form */}
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.55, delay: 0.1 }}
           >
             {status === "success" ? (
               <div className="flex flex-col items-start gap-4 py-8">
                 <div className="w-12 h-12 bg-emerald-500/15 rounded-full flex items-center justify-center">
                   <span className="text-emerald-400 text-xl">✓</span>
                 </div>
-                <h3 className="text-white text-xl font-semibold">Message sent</h3>
+                <h3 className="text-white text-xl font-semibold">
+                  Message sent
+                </h3>
                 <p className="text-white/50 text-sm">
-                  Thanks for reaching out — I&apos;ll get back to you soon.
+                  Thanks for reaching out — I&apos;ll be in touch within 24
+                  hours.
                 </p>
                 <button
                   onClick={() => setStatus("idle")}
@@ -109,7 +175,7 @@ export default function Contact() {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   required
-                  rows={5}
+                  rows={6}
                   className={`${inputCls} resize-none`}
                 />
                 {status === "error" && (
@@ -125,51 +191,6 @@ export default function Contact() {
                 </button>
               </form>
             )}
-          </motion.div>
-
-          {/* right — direct links */}
-          <motion.div
-            initial={{ opacity: 0, x: 24 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.1 }}
-            className="flex flex-col gap-6"
-          >
-            <p className="text-white/40 text-sm leading-relaxed max-w-xs">
-              Prefer to reach out directly? Email me or connect on LinkedIn.
-            </p>
-            <div className="flex flex-col gap-3">
-              <a
-                href="mailto:iyokolech@gmail.com"
-                className="group flex items-center justify-between border border-white/10 rounded-xl px-5 py-4 hover:border-white/25 hover:bg-white/[0.03] transition-all duration-200"
-              >
-                <div>
-                  <p className="text-white/35 text-[10px] uppercase tracking-widest font-medium mb-1">
-                    Email
-                  </p>
-                  <p className="text-white text-sm font-medium">
-                    iyokolech@gmail.com
-                  </p>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-              <a
-                href="https://www.linkedin.com/in/alechenu-iyoko-b2b0a8233/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-center justify-between border border-white/10 rounded-xl px-5 py-4 hover:border-white/25 hover:bg-white/[0.03] transition-all duration-200"
-              >
-                <div>
-                  <p className="text-white/35 text-[10px] uppercase tracking-widest font-medium mb-1">
-                    LinkedIn
-                  </p>
-                  <p className="text-white text-sm font-medium">
-                    Alechenu Iyoko
-                  </p>
-                </div>
-                <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-              </a>
-            </div>
           </motion.div>
         </div>
       </div>
