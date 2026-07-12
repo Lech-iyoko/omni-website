@@ -54,12 +54,10 @@ export default function Hero() {
             className="lg:pt-3 flex flex-col gap-10"
           >
             <p className="text-white/50 text-base md:text-lg leading-relaxed">
-              Most teams come to me when they&apos;re trying to adopt AI but
-              don&apos;t know where it should live in their workflows, products,
-              or operations. I help companies design and build AI‑native
-              systems — deciding where AI should augment humans, where humans
-              should augment AI, and how those pieces fit together inside
-              real‑world constraints.
+              Teams come to me when they know AI matters but not where it
+              should live. I translate founder vision and real‑world
+              constraints into technical architecture — allocating
+              intelligence across workflows, products, and operations.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
