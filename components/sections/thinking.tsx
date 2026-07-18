@@ -8,7 +8,7 @@ const links = [
     platform: "LinkedIn",
     handle: "Alechenu Iyoko",
     description:
-      "Thoughts on AI systems architecture, multi-agent design, and building in production.",
+      "AI engineering and startup execution — lessons from building agentic systems for real businesses.",
     href: "https://www.linkedin.com/in/alechenu-iyoko-b2b0a8233/",
     badge: "linkedin.com",
   },
@@ -16,7 +16,7 @@ const links = [
     platform: "X",
     handle: "@_lechiyoko",
     description:
-      "Brief takes on AI development, emerging tools, and whatever I'm currently building.",
+      "Brief takes on AI engineering, product development, and industry intelligence — from whatever I'm currently building.",
     href: "https://x.com/_lechiyoko",
     badge: "x.com",
   },
@@ -24,7 +24,7 @@ const links = [
     platform: "Substack",
     handle: "@lechiyoko",
     description:
-      "Longer essays on AI systems, product thinking, and the craft of building intelligent software.",
+      "Longer essays on human–machine cognition, machine intelligence augmenting human intelligence, and Africa's technological future.",
     href: "https://substack.com/@lechiyoko",
     badge: "substack.com",
   },
